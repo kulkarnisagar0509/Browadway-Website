@@ -1,0 +1,210 @@
+.gp-section {
+  background: var(--white);
+}
+
+.gp-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gp-filters.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gp-filter-btn {
+  padding: 10px 28px;
+  border-radius: 50px;
+  border: 2px solid #e0e5ec;
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gp-filter-btn:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.gp-filter-btn.active {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(88, 176, 57, 0.3);
+}
+
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.gp-item {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gp-item.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gp-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.gp-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 24, 61, 0.85) 0%, rgba(7, 24, 61, 0.3) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gp-item:hover .gp-overlay {
+  opacity: 1;
+}
+
+.gp-item:hover .gp-img {
+  transform: scale(1.08);
+}
+
+.gp-expand-icon {
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.gp-overlay p {
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 12px;
+}
+
+/* Lightbox */
+.gp-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gp-lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.gp-lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.gp-lightbox-caption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.gp-lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: -10px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  transition: var(--transition);
+}
+
+.gp-lightbox-close:hover {
+  color: var(--secondary);
+}
+
+.gp-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: var(--white);
+  font-size: 1.2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.gp-lightbox-nav:hover {
+  background: var(--secondary);
+}
+
+.gp-lightbox-prev { left: -70px; }
+.gp-lightbox-next { right: -70px; }
+
+@media (max-width: 1024px) {
+  .gp-grid { grid-template-columns: repeat(3, 1fr); }
+  .gp-lightbox-prev { left: -50px; }
+  .gp-lightbox-next { right: -50px; }
+}
+
+@media (max-width: 768px) {
+  .gp-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gp-img { height: 200px; }
+  .gp-lightbox-prev { left: 10px; }
+  .gp-lightbox-next { right: 10px; }
+  .gp-lightbox-nav { width: 40px; height: 40px; }
+}
+
+@media (max-width: 480px) {
+  .gp-img { height: 160px; }
+  .gp-filter-btn { padding: 8px 18px; font-size: 0.82rem; }
+}

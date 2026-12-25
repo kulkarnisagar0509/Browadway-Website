@@ -1,0 +1,96 @@
+.page-hero {
+  position: relative;
+  padding: 160px 0 80px;
+  background: var(--primary);
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(88, 176, 57, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(88, 176, 57, 0.06) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(7, 24, 61, 0.95) 0%, rgba(7, 24, 61, 0.85) 100%);
+  z-index: 1;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 3rem;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+
+.page-hero p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.page-breadcrumb a {
+  color: var(--secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.page-breadcrumb a:hover {
+  color: var(--white);
+}
+
+.breadcrumb-sep {
+  margin: 0 4px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 130px 0 60px;
+  }
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
+  .page-hero p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero {
+    padding: 120px 0 50px;
+  }
+  .page-hero h1 {
+    font-size: 1.8rem;
+  }
+  .page-hero p {
+    font-size: 0.95rem;
+  }
+  .page-breadcrumb {
+    font-size: 0.82rem;
+  }
+}
